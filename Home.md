@@ -1,3 +1,3 @@
 ## TraitDB Documentation
 
-* [Importing Data](Importing-Data)
+* [Importing Data](wiki/Importing-Data)
