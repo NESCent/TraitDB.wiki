@@ -1,3 +1,3 @@
-## TraitDB
+## TraitDB Documentation
 
-[Importing Data](Importing-Data)
+* [Importing Data](Importing-Data)
