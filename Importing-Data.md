@@ -2,7 +2,6 @@
 
 TraitDB loads data in from CSV files.  There are some high-level requirements to the structure of the CSV files, but most of the import is controlled by writing one or more [Import Configs](#Import_Configs).
 
-
 ## High-level requirements
 
 ### File Encoding
@@ -186,49 +185,139 @@ The taxonomy columns should contain a set of key-value pairs, where the keys are
 | species_author |
 | infraspecific  |
 
-This allows flexibility in the CSV datasets, while maintaining consistency within TraitDB.  Your CSV files can use different names than TraitDB's internal identifiers.  CSV files can use any subset of these levels, and can map different names to the same `IcznGroup`.  For example, you may have one class of datasets that uses `Taxa Group` and another that uses `Higher Taxonomic Group`.  Both columns refer to the same concept, so both would be mapped to `htg` in their respective configs.
-
-# Leaving off here
+This allows flexibility in the CSV datasets, while maintaining consistency within TraitDB.  Your CSV files can use different names than TraitDB's internal identifiers.  CSV files can use any subset of these levels, and can map different names to the same `IcznGroup`.  For example, you may have one class of datasets that uses `Taxa Group` and another that uses `Higher Taxonomic Group`.  Both columns refer to the same concept, so both would be mapped to the `htg` IcznGroup in their respective configs.
 
 #### Metadata Columns
 
+```yaml
+  metadata_columns: # keys again are the internal TraitDB identifiers.
+    comments: Comments
+```
+
+The metadata columns should contain a set of key-value pairs where the keys are names of `OtuMetadataField` objects in the database, and the values are the names of columns in your CSV files.  There are no pre-defined `OtuMetadataField` objects, they are entirely project-specific.  Like `IcznGroup`, this design allows datasets with differing column names for the same concept (e.g. `Notes`, `Comments`) to be mapped into a single field internally: (e.g. `comments`)
+
 #### Trait Options
+
+```yaml
+  trait_options:
+    source_prefix: "source: " # include the space after the colon
+    require_source: true # source rules for formatting?
+    notes_prefix: "notes: " #include the space after the colon
+    value_separator: "|" # what separates multiple values in an entry
+```
+
+Trait options provide control for how column headers and data are interpreted.  There are 4 supported trait options:
+
+1. `source_prefix` - The value should be a string indicating how columns that include source or reference information are prefixed.  In this example, the `source_prefix` is `"source: "`.  Given a trait column named **Hybrid**, the source of the hybrid data is expected to be in a column called **source: Hybrid**
+2. `require_source` - The value should be `true` or `false`, indicating whether or not source information is required.  If source information is required, the importer will ignore trait values that do not source data.
+3. `notes_prefix` - Like `source_prefix`, the value of this should be a string indicating how columns that contain trait-specific notes are prefixed.  In this example, the `notes_prefix` is `"notes: "`.  Given a trait column named **Hybrid**, any notes about the trait coding are expected to be in a column called **notes: Hybrid**.
+4. `value_separator` - When multiple values are coded for a trait (e.g. **woody** and **shrub**, they should be delimited with a separator.  In this example, the separator is the pipe `|` character, so the value would be `woody|shrub` to indicate both codings.
 
 #### Categorical Trait Columns
 
+```yaml
+  categorical_trait_columns:
+    -
+      name: Karyotype
+      values:
+        - ZO
+        - ZW
+        - XY
+    -
+      name: Hybrid
+      values:
+        - yes
+        - no
+```
+
+Categorical Trait Columns should contain a [YAML array](http://www.yaml.org/spec/1.2/spec.html#tag/repository/seq) of key/value sets.  Each item in the array defines the name of the trait as well as the possible trait values.  Categorical trait values are stored as strings, so any numeric (0,1,2) or boolean (true, false) values in your import config should be wrapped in double quotes.
+
 #### Continuous Trait Columns
 
+```yaml
+    -
+      name: Chromosome Number
+      format: integer # formats are only for display
+    -
+      name: Avg Mass
+      format: float
+```
 
+Continuous Trait Columns should contain a [YAML array](http://yaml.org/spec/1.0/#type-seq) of key/value sets.  Each item in the array defines the name of the trait as well as the display format.  Continuous Traits are stored as decimal numbers, but their presentation (integer, float) can be configured.
 
 ### Testing with ruby tools
 
+Import configs must be valid YAML files.  YAML can be checked with [YAML Lint](http://yamllint.com).
+
+The code that handles the import config YAML files and CSV files is located in the [lib/traitdb_import](/NESCent/TraitDB/blob/master/lib/traitdb_import) directory.  The code does not depend on Rails, so it can be used to parse a dataset and check it through an import config. is standalone and can be run from the command-line:
+
+```
+    ruby lib/traitdb_import/init.rb Sample.yml Sample.csv
+```
+
 ### Advanced features
 
-* Trait Options
-* Trait Groups
-* Trait Sets (Nesting)
+#### Trait Groups
 
-The templates specify the mapping of column names in the CSV file to pre-defined names in the database.
+Trait groups are used to group traits together for specific taxonomies when searching.  For example, some traits are only relevant to Plants.  If a user is only searching for Animal taxa, it would not be helpful to display traits that are only relevant to plants.
 
-As an example, there are two templates included in the repository for NESCent sponsored science projects: [SocialTraits.yml] (/NESCent/TraitDB/blob/master/lib/traitdb_import/SocialTraits.yml) and [TreeOfSex.yml](https://github.com/NESCent/TraitDB/blob/master/lib/traitdb_import/TreeOfSex.yml)
+To support Trait groups, you add a key in the import config to define the groupings (see [TreeOfSex.yml](/NESCent/TraitDB/blob/master/lib/traitdb_import/TreeOfSex.yml)):
+
+```yaml
+  trait_groups:
+    -
+      name: Plants
+      taxonomic_rank: kingdom
+      taxon_name: Plants
+    -
+      name: Animals
+      taxonomic_rank: kingdom
+      taxon_name: Animals
+```
+
+Also, each trait must indicate which groups it is a member of:
+
+```yaml
+  categorical_trait_columns:
+    -
+      name: Hybrid # Denoted as hybrid based on species name; add reference to notes column if known from other data
+      values: ["0","1"]
+      groups: [Plants]
+```
+
+#### Trait Sets
+
+Trait sets are an experimental feature that allows traits to be organized hierarchically.  For an example, see [SocialTraits-Example-TraitSets.yml](/NESCent/TraitDB/blob/master/lib/traitdb_import/SocialTraits-Example-TraitSets.yml)
+
+Trait Sets were initially developed for a dataset with over 200 traits with a repeated hierarchical structure.  The dataset has since been reduced to 41 traits, so the hierarchical trait sets aren't used.
 
 
+### Uploading an Import Config
 
-### Writing an import config
+After the import config has been written, Administrators can upload a config by clicking **Admin->Import Configs**, and **Upload New CSV Import Config**.  After uploading the YAML file, the import config will be available to logged-in users for uploading
+
+Note: Users cannot upload data until an import config exists
 
 ### Getting a template for your data
 
+TraitDB provides a few enhancements to facilitate the upload and import of your datasets.  These include an outline view of the import config, as well as generation of blank CSV files from your import config.
+
+On the **Upload** page, see the link in the notification banner.  You will be presented with links to review config info (including expected taxonomy, allowed categorical trait values, metadata column names) as well as downloading the ready-to-fill CSV files for these datasets.
+
+If your import config uses Trait Sets, you will see a different link for each set.  For example, the **Animals** CSV template will only include traits that reference the **Animals** trait set.
+
 ### Importing data
 
-* The templates dictate the allowable values in each cell.  If a cell value does not meet the requirements (e.g. text data in a numeric field), the row will be ignored.  The import process will warn and provide specific feedback on these errors.
+To import data into TraitDB, you must upload a CSV file.  Click the **Upload** link in the navigation bar, select your CSV file, and click the **Upload** button.
 
+As you progress through the steps, you must select an import config.  If the dataset passes the initial checks, TraitDB will report on any inconsistencies before providing the option to import.  
 
-## Tips/strategies/Assumptions/limitations
+Please note that any cells that fail validation will cause the entire row to be skipped.
 
-* Sources for the entire OTU
-* duplicates
-- one row per OTU
-- data is siloed within a project.  so the taxonomy follows this.  Within a project it's best to keep the same taxonomy
-- typos?  no data no warning
+## Constraints, limitations, and workarounds
 
-TraitDB is designed to load data from CSV files.  The format of the CSV files shall be defined by a YAML template.  There are some additional rules to the CSV data.
+* The source columns are designed to be specific to each trait.  Some users may prefer to document a single source for an entire OTU row.  The workaround for this is to set `require_source` to false in Trait Options, and add a metadata field for your source column.  Source data will appear in searches, but will not be uniqued/cleaned up as it would otherwise.
+* Each row/otu is taken all or none, and there is no mechanism for merging/eliminating duplicate records.
+* Data within a project (OTUs, traits) is siloed, so the same trait name will be represented by a different database object across projects
+* The taxonomy levels used within a project should be consistent, otherwise data may be obscured when searching
+* By design, the import process ignores rows that are not mentioned in the import config.  This means that a typo or mixed case in your import config (or dataset) could render an entire dataset invisible.
