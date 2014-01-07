@@ -1,6 +1,6 @@
 # Data Import
 
-TraitDB loads data in from CSV files.  There are some high-level requirements to the structure of the CSV files, but most of the import is controlled by writing one or more [Import Configs](#import-configs).
+TraitDB loads data in from CSV files.  There are some high-level requirements to the structure of the CSV files, but most of the import is controlled by writing one or more [Import Configs](#Import Configs).
 
 ## High-level requirements
 
