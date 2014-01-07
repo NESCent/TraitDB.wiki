@@ -40,7 +40,7 @@ In this example we have two OTUs.  Rutaceae-Citrus-xlimon and Rutaceae-Citrus-ca
 
 For best results, the taxonomy in the dataset should not have any empty cells.  TraitDB treats each row as an independent piece of data, so each row should contain every level of the taxonomy known, to ensure the taxonomic hierarchy is consistent.
 
-TraitDB has an internal registry of taxonomic level names.  Any taxonomy columns in your dataset must be mapped to an internal name by the [Import Config](Import_config).
+TraitDB has an internal registry of taxonomic level names.  Any taxonomy columns in your dataset must be mapped to an internal name by the [Import Config](#Import_config).
 
 | Name           | Level |
 |----------------|-------|
