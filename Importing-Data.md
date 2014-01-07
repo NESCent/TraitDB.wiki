@@ -25,7 +25,7 @@ Example CSV file
 
 ### Columns
 
-There are three types of columns that are imported by TraitDB: Taxonomy, Traits, and Metadata.  The taxonomy is a series of ordered names used to identify an operational unit, to which trait observations can be recorded.  Traits are categorical or continuous values that have been observed of the taxonomic unit.  Each trait column can have associated source/reference columns as well as free-text note columns.  Metadata is used to capture any other data that should be recorded for the unit, but is not necessarily a trait.  An [Import Config](Import_config) instructs the TraitDB importer which columns are which.  Columns not configured are ignored.
+There are three types of columns that are imported by TraitDB: Taxonomy, Traits, and Metadata.  The taxonomy is a series of ordered names used to identify an operational unit, to which trait observations can be recorded.  Traits are categorical or continuous values that have been observed of the taxonomic unit.  Each trait column can have associated source/reference columns as well as free-text note columns.  Metadata is used to capture any other data that should be recorded for the unit, but is not necessarily a trait.  An [Import Config](Importing-Data#import-configs) instructs the TraitDB importer which columns are which.  Columns not configured are ignored.
 
 #### 1. Taxonomy
 
@@ -40,7 +40,7 @@ In this example we have two OTUs.  Rutaceae-Citrus-xlimon and Rutaceae-Citrus-ca
 
 For best results, the taxonomy in the dataset should not have any empty cells.  TraitDB treats each row as an independent piece of data, so each row should contain every level of the taxonomy known, to ensure the taxonomic hierarchy is consistent.
 
-TraitDB has an internal registry of taxonomic level names.  Any taxonomy columns in your dataset must be mapped to an internal name by the [Import Config](#import-configs).
+TraitDB has an internal registry of taxonomic level names.  Any taxonomy columns in your dataset must be mapped to an internal name by the [Import Config](Importing-Data#import-configs).
 
 | Name           | Level |
 |----------------|-------|
@@ -72,7 +72,7 @@ Traits are recorded observations of an OTU.  A trait column can either be contin
 
 In this case, Chromosome Number is a continuous trait and Karyotype is a categorical trait.
 
-The continuous value type (floating point or integer) as well as the allowed categorical trait values are configured in the [Import Config](Import_config).  Categorical traits support multiple values, separated by a delimeter.  Continuous trait values are stored in the database as floating point values, but formatted on search/download.
+The continuous value type (floating point or integer) as well as the allowed categorical trait values are configured in the [Import Config](Importing-Data#import-configs).  Categorical traits support multiple values, separated by a delimeter.  Continuous trait values are stored in the database as floating point values, but formatted on search/download.
 
 If configured to require source information, your dataset should have a source column for each trait column.  In our example, data in the **source: Karyotype** column corresponds to values in the **Karyotype** column.  Source information is recorded as text.  If the cell contains a URI or DOI, they will be hyperlinked when browsing results.
 
@@ -86,14 +86,14 @@ The import process is extremely aggressive in validating data sets for valid tra
 
 #### 3. Metadata
 
-Metadata values in TraitDB represent non-trait data that describe an OTU.  They are freeform text, so they can be used for notes or additional annotations.  Metadata column names must be identified in the [Import Config](Import_config).
+Metadata values in TraitDB represent non-trait data that describe an OTU.  They are freeform text, so they can be used for notes or additional annotations.  Metadata column names must be identified in the [Import Config](Importing-Data#import-configs).
 
 | Comments             |
 |----------------------|
 | Fascinating!         |
 | Not so fascinating   |
 
-Like taxonomy, the [Import Config](Import_config) maps column names in your CSV file to an internal name in the database.  This allows you two map columns in different datasets to the same metadata field.  For example, one CSV file may have a "notes" column, and another may have "comments".  By mapping both notes and comments to the same internal name, you can store this data in the same field without altering your CSV file.  Unlike taxonomy, the mapping targets aren't predefined.
+Like taxonomy, the [Import Config](Importing-Data#import-configs) maps column names in your CSV file to an internal name in the database.  This allows you two map columns in different datasets to the same metadata field.  For example, one CSV file may have a "notes" column, and another may have "comments".  By mapping both notes and comments to the same internal name, you can store this data in the same field without altering your CSV file.  Unlike taxonomy, the mapping targets aren't predefined.
 
 In our example, we would map
 
