@@ -291,14 +291,13 @@ Trait sets are an experimental feature that allows traits to be organized hierar
 
 Trait Sets were initially developed for a dataset with over 200 traits with a repeated hierarchical structure.  The dataset has since been reduced to 41 traits, so the hierarchical trait sets aren't used.
 
-
-### Uploading an Import Config
+### Uploading an Import Config File
 
 After the import config has been written, Administrators can upload a config by clicking **Admin->Import Configs**, and **Upload New CSV Import Config**.  After uploading the YAML file, the import config will be available to logged-in users for uploading
 
 Note: Users cannot upload data until an import config exists
 
-### Getting a template for your data
+### Downloading a system-generated template CSV File
 
 TraitDB provides a few enhancements to facilitate the upload and import of your datasets.  These include an outline view of the import config, as well as generation of blank CSV files from your import config.
 
@@ -306,7 +305,7 @@ On the **Upload** page, see the link in the notification banner.  You will be pr
 
 If your import config uses Trait Sets, you will see a different link for each set.  For example, the **Animals** CSV template will only include traits that reference the **Animals** trait set.
 
-### Importing data
+### Uploading CSV Files
 
 To import data into TraitDB, you must upload a CSV file.  Click the **Upload** link in the navigation bar, select your CSV file, and click the **Upload** button.
 
