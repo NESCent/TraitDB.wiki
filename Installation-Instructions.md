@@ -1,4 +1,6 @@
-## Installing on Ubuntu
+This contains instructions for installing on Ubuntu Linux. This has been tested on iPlant Atmosphere but should work on any cloud provider that supports Ubuntu.
+
+## Installation and first-time setup
 
 1. Login over ssh
 
