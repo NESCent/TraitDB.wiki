@@ -84,7 +84,7 @@ This contains instructions for installing on Ubuntu Linux. This has been tested 
 
 3. Start a worker (Consider installing in init.d or upstart)
 
-       RAILS_ENV=production script/delayed_job start
+        RAILS_ENV=production script/delayed_job start
 
 4. Start the webapp (Consider installing in init.d or upstart)
 
