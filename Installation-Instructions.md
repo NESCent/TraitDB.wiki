@@ -21,7 +21,7 @@ This contains instructions for installing on Ubuntu Linux. This has been tested 
 
 5. Create a postgres user 
 
-       sudo -u postgres createuser -d traitdb_prod -P # will prompt for a password, make one up
+        sudo -u postgres createuser -d traitdb_prod -P # will prompt for a password, make one up
 
 5. Obtain a Google App ID and app secret from Google Developer Console. 
 - Start here: https://github.com/zquestz/omniauth-google-oauth2#google-api-setup
