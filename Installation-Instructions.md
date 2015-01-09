@@ -31,13 +31,57 @@
 6. Configure database and Google OAuth credentials
 
         export TRAITDB_PG_PROD_USER="traitdb_prod"
-        export TRAITDB_PG_PROD_PASS="your_password_here"
+        export TRAITDB_PG_PROD_PASS="<your password here>"
+        export TRAITDB_PG_PROD_HOST="127.0.0.1"
+        export TRAITDB_PG_PROD_PORT="5432"
         export TRAITDB_GOOGLE_APP_ID="xxxxx.apps.googleusercontent.com"
         export TRAITDB_GOOGLE_APP_SECRET="xXxXxXXX"
 
 7. Install the database
 
-        rake db:create
+        RAILS_ENV=production rake db:setup
 
-7. Start a worker
+8. Compile assets
+
+        RAILS_ENV=production rake assets:precompile
+
 8. Start the webapp
+
+        RAILS_ENV=production rails server -d
+
+9. Create an admin user
+- Visit http://<your-server:3000> in your web browser
+- Click __Sign In__
+- Authenticate with a Google Account
+- In the ssh console, upgrade this user to an admin
+
+        RAILS_ENV=production rake traitdb:upgrade_admin[<your.name@gmail.com>]
+        Upgrading your.name@gmail.com
+
+10. Start a worker
+
+        mkdir tmp
+        RAILS_ENV=production script/delayed_job start
+
+## Future startup instructions
+
+1. Login over ssh
+
+        ssh username@x.x.x.x
+
+2. Configure database and Google OAuth credentials (Consider putting these in a file and sourcing it on login)
+
+        export TRAITDB_PG_PROD_USER="traitdb_prod"
+        export TRAITDB_PG_PROD_PASS="<your password here>"
+        export TRAITDB_PG_PROD_HOST="127.0.0.1"
+        export TRAITDB_PG_PROD_PORT="5432"
+        export TRAITDB_GOOGLE_APP_ID="xxxxx.apps.googleusercontent.com"
+        export TRAITDB_GOOGLE_APP_SECRET="xXxXxXXX"
+
+3. Start a worker (Consider installing in init.d or upstart)
+
+       RAILS_ENV=production script/delayed_job start
+
+4. Start the webapp (Consider installing in init.d or upstart)
+
+        RAILS_ENV=production rails server -d
