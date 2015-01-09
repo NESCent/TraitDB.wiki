@@ -65,6 +65,8 @@ This contains instructions for installing on Ubuntu Linux. This has been tested 
         mkdir tmp
         RAILS_ENV=production script/delayed_job start
 
+11. See [README](https://github.com/NESCent/TraitDB#usage) for further instructions on creating projects and uploading YAML configs
+
 ## Future startup instructions
 
 1. Login over ssh
