@@ -1,4 +1,4 @@
-## Installing on Ubuntu (e.g. iPlant Atmosphere or Amazon EC2)
+## Installing on Ubuntu
 
 1. Login over ssh
 
@@ -19,11 +19,12 @@
 
 5. Create a postgres user 
 
-       sudo -u postgres createuser -d traitdb_prod -P # will prompt for a password
+       sudo -u postgres createuser -d traitdb_prod -P # will prompt for a password, make one up
 
 5. Obtain a Google App ID and app secret from Google Developer Console. 
 - Start here: https://github.com/zquestz/omniauth-google-oauth2#google-api-setup
 - Click Credentials, and OAuth2 _Create new Client ID_
+  - Type: Web Application
   - Redirect URI: http://<your-server:3000>/users/auth/google_oauth2/callback
   - Javascript Origins: http://<your-server:3000>
 
