@@ -140,7 +140,7 @@ traitdb_spreadsheet_template:
         - ZO
         - ZW
         - XY
-      summarization_method: "collect"
+      summarization_method: "collect" # Optional, method for aggregating trait values when summarizing over higher level taxa
       name: Hybrid
       values:
         - yes
@@ -149,7 +149,7 @@ traitdb_spreadsheet_template:
     -
       name: Chromosome Number
       format: integer # formats are only for display
-      summarization_method: "avg"
+      summarization_method: "avg" # Optional, method for aggregating trait values when summarizing over higher level taxa
     -
       name: Avg Mass
       format: float
@@ -225,6 +225,7 @@ Trait options provide control for how column headers and data are interpreted.  
         - ZO
         - ZW
         - XY
+      summarization_method: "collect" # Optional, method for aggregating trait values when summarizing
     -
       name: Hybrid
       values:
@@ -234,18 +235,37 @@ Trait options provide control for how column headers and data are interpreted.  
 
 Categorical Trait Columns should contain a [YAML array](http://www.yaml.org/spec/1.2/spec.html#tag/repository/seq) of key/value sets.  Each item in the array defines the name of the trait as well as the possible trait values.  Categorical trait values are stored as strings, so any numeric (0,1,2) or boolean (true, false) values in your import config should be wrapped in double quotes.
 
+The `summarization_method` is optional, and defaults to `collect`. See _Summarization Methods_ below.
+
 #### Continuous Trait Columns
 
 ```yaml
     -
       name: Chromosome Number
       format: integer # formats are only for display
+      summarization_method: "avg" # Optional, method for aggregating trait values when summarizing
     -
       name: Avg Mass
       format: float
 ```
 
 Continuous Trait Columns should contain a [YAML array](http://yaml.org/spec/1.0/#type-seq) of key/value sets.  Each item in the array defines the name of the trait as well as the display format.  Continuous Traits are stored as decimal numbers, but their presentation (integer, float) can be configured.
+
+### Summarization Methods
+
+Summarization Methods are is used when searching with the _Return results summarized as_ option. This option allows the user to specify an ICZN Group level (e.g. family) and view the results as one row per family. The OTUs in each family are grouped together and their trait values are aggregated to display in a single cell. The summarization method specifies the function used to aggregate those values.
+
+Summarization method is specified per trait, and should name one of the options in [merge_trait_hashes.rb](https://github.com/NESCent/TraitDB/blob/master/lib/merge_trait_hashes.rb).
+The methods are implemented as simple ruby code. The initial methods are meant to serve as examples:
+
+| Method  | Description |
+|---------|-------------|
+| avg     | Averages the trait values. Only valid for continuous traits, whose values are numbers that can be added and divided |
+| collect | Collects all unique trait values and returns an array of unique values. This is the default method |
+| first   | Returns the first trait value found |
+| last    | Returns the last trait value found |
+| min     | Returns the minimum trait value. Valid for both continuous and categorical but may deliver unexpected results with categorical. Simply uses Ruby's [Enumerable#min](http://ruby-doc.org/core-2.2.0/Enumerable.html#method-i-min)method. |
+| max     | Returns the maximum trait value. Valid for both continuous and categorical but may deliver unexpected results with categorical. Simply uses Ruby's [Enumerable#max](http://ruby-doc.org/core-2.2.0/Enumerable.html#method-i-max) method. |
 
 ### Testing with ruby tools
 
