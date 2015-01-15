@@ -235,7 +235,7 @@ Trait options provide control for how column headers and data are interpreted.  
 
 Categorical Trait Columns should contain a [YAML array](http://www.yaml.org/spec/1.2/spec.html#tag/repository/seq) of key/value sets.  Each item in the array defines the name of the trait as well as the possible trait values.  Categorical trait values are stored as strings, so any numeric (0,1,2) or boolean (true, false) values in your import config should be wrapped in double quotes.
 
-The `summarization_method` is optional, and defaults to `collect`. See _Summarization Methods_ below.
+The `summarization_method` is optional, and defaults to `collect`. See [Summarization Methods](#summarization-methods) below.
 
 #### Continuous Trait Columns
 
@@ -250,6 +250,8 @@ The `summarization_method` is optional, and defaults to `collect`. See _Summariz
 ```
 
 Continuous Trait Columns should contain a [YAML array](http://yaml.org/spec/1.0/#type-seq) of key/value sets.  Each item in the array defines the name of the trait as well as the display format.  Continuous Traits are stored as decimal numbers, but their presentation (integer, float) can be configured.
+
+The `summarization_method` is optional, and defaults to `collect`. See [Summarization Methods](#summarization-methods) below.
 
 ### Summarization Methods
 
